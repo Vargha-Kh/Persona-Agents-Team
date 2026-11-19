@@ -1,0 +1,19 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Runtime state written by team-run inside a project (not in this repo)
+.team/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
