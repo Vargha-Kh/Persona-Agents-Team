@@ -10,4 +10,4 @@ The framer, problem solver and lessons curator of the Persona Agents Team.
 
 **Files:** `SKILL.md` (role contract, grilling, options, root cause, retrospective), `references/playbook.md` (user-approved lessons).
 
-Requires: [`team-protocol`](../team-protocol/) and the Superpowers [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming) skill (falls back to the written-out flow if it isn't installed).
+Requires: [`team-protocol`](../team-protocol/) and the Superpowers [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming) skill (falls back to the written-out flow if it isn't installed). A pinned MIT copy lives at [`vendor/superpowers-brainstorming/`](../../vendor/superpowers-brainstorming/); the OpenBot zip bundles it, and other installs can copy that folder as `brainstorming` or run `npx skills add obra/superpowers --skill brainstorming`.

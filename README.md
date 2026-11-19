@@ -6,6 +6,54 @@ The characters are a memorable wrapper. The real value is in the behaviour rules
 
 > **Status: design phase.** This repo holds the approved design spec, the architecture docs and the skill skeletons. The harness is specified in [harness/README.md](harness/README.md) but not implemented yet.
 
+## Install
+
+This repo is private, so you need access to [Vargha-Kh/Persona-Agents-Team](https://github.com/Vargha-Kh/Persona-Agents-Team) for the zip download and for `npx skills add`.
+
+### OpenBot
+
+1. Download `persona-agents-team-openbot.zip` from [Releases](https://github.com/Vargha-Kh/Persona-Agents-Team/releases), or build it with `python3 scripts/build-openbot-zip.py`.
+2. In OpenBot, go to **Server settings → Import** and choose the file.
+
+You get four agents (Anxious Manager, Paranoid QA, Drill-Sergeant Executor, Mad Scientist) and a **Persona Agents Team** group chat with the manager as lead. The Superpowers `brainstorming` skill is already bundled for the mad scientist.
+
+### Cursor, Claude Code, Codex, Gemini and other coding tools
+
+The [Skills CLI](https://github.com/vercel-labs/skills) discovers the five skills under `skills/`. From your project:
+
+```bash
+npx skills add Vargha-Kh/Persona-Agents-Team
+```
+
+Useful flags (from `npx skills add --help`):
+
+```bash
+# Install for a specific coding agent (cursor, claude-code, codex, gemini-cli, …)
+npx skills add Vargha-Kh/Persona-Agents-Team -a cursor
+
+# Install globally (user-level) instead of in this project
+npx skills add Vargha-Kh/Persona-Agents-Team -g
+
+# List the skills without installing
+npx skills add Vargha-Kh/Persona-Agents-Team --list
+```
+
+Then install Superpowers `brainstorming`, which `mad-scientist` requires:
+
+```bash
+npx skills add obra/superpowers --skill brainstorming
+```
+
+Or copy `vendor/superpowers-brainstorming/` next to the other skills and name the folder `brainstorming`.
+
+### Grok Bot
+
+Add the five folders in `skills/` as skills on the bot. Also add Superpowers `brainstorming`, or copy `vendor/superpowers-brainstorming/` as a `brainstorming` skill.
+
+### Manual copy
+
+Copy `skills/*` into the client's skills directory. The Skills CLI documents these project paths: Cursor, Codex, Gemini CLI, OpenCode and Cline all read `.agents/skills/`. Global paths differ by client (for example `~/.cursor/skills/`, `~/.agents/skills/` for Codex and Cline, `~/.gemini/skills/`, `~/.config/opencode/skills/`). Copy `vendor/superpowers-brainstorming/` as `brainstorming` into the same place, or install Superpowers as above.
+
 ## Why
 
 Single agents drift, declare victory early and, under pressure to "always succeed", sometimes game their own tests. Role-based teams help when work splits cleanly, but they add coordination cost and new failure modes. This framework keeps what works:
@@ -41,7 +89,7 @@ The same skills run either as **separate agents** (one per character) or as **ph
 
 ## How to use
 
-1. Copy `skills/` into your agent's skills directory (Grok Bot, OpenBot, Cursor, or any client that reads [Agent Skills](https://agentskills.io/specification)). See [docs/architecture/portability.md](docs/architecture/portability.md).
+1. Install the skills (see [Install](#install)). Details and client-specific paths are in [docs/architecture/portability.md](docs/architecture/portability.md).
 2. Start each piece of work by loading `team-protocol`, then the character for the current phase.
 3. When the harness is built: `team-run init` in your project creates `.team/`, and every state change goes through `team-run` so the rules are enforced in code. Without the harness, the same rules apply as written instructions.
 
@@ -69,6 +117,9 @@ skills/
   drill-sergeant-executor/        executor
   mad-scientist/                 framer, problem solver, lessons curator
     (each: SKILL.md, README.md, references/playbook.md)
+vendor/superpowers-brainstorming/ MIT copy of Superpowers brainstorming, pinned
+scripts/build-openbot-zip.py      builds dist/persona-agents-team-openbot.zip
+.github/workflows/release.yml     attaches the zip to v* GitHub Releases
 harness/README.md                 planned team-run harness (no code yet)
 ```
 

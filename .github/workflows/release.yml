@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  openbot-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v4
+
+      - name: Build the OpenBot import zip
+        run: python3 scripts/build-openbot-zip.py
+
+      - name: Attach the zip to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/persona-agents-team-openbot.zip
+          fail_on_unmatched_files: true

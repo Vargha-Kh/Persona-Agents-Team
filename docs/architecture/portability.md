@@ -8,15 +8,17 @@ All five skills follow the [Agent Skills specification](https://agentskills.io/s
 
 ## Installing
 
-| Client | Where the skills go |
+The README's [Install](../../README.md#install) section is the short version. This table is the same information with the client-specific paths.
+
+| Client | How to install |
 |---|---|
-| Grok Bot | Add the five folders to the bot's skills (or import this repo as a skill source) |
-| OpenBot | Copy the folders into the bot's skills directory |
-| Cursor | Copy into the project's or user's skills directory (for example `.cursor/skills/`) |
-| Any other skills-capable client | Its skills directory; nothing in the skills is client-specific |
+| OpenBot | Import `persona-agents-team-openbot.zip` (from GitHub Releases, or build it with `python3 scripts/build-openbot-zip.py`) at **Server settings → Import**. This creates the four agents, a **Persona Agents Team** group chat with the manager as lead, and a bundled `brainstorming` skill for the mad scientist. |
+| Cursor, Claude Code, Codex, Gemini CLI and other [Skills CLI](https://github.com/vercel-labs/skills) clients | `npx skills add Vargha-Kh/Persona-Agents-Team` from your project. The CLI discovers the five skills under `skills/`. Use `-a` to target a coding agent (`-a cursor`, `-a claude-code`, `-a codex`, `-a gemini-cli`); use `-g` for a user-level install. The repo is private, so the CLI needs your existing Git or GitHub CLI authentication. |
+| Grok Bot | Add the five folders in `skills/` to the bot's skills. |
+| Manual copy | Copy `skills/*` into the client's skills directory. The Skills CLI documents `.agents/skills/` as the project path for Cursor, Codex, Gemini CLI, OpenCode and Cline. Global paths differ: Cursor uses `~/.cursor/skills/`, Codex and Cline use `~/.agents/skills/`, Gemini CLI uses `~/.gemini/skills/`, OpenCode uses `~/.config/opencode/skills/`. |
 | Plain LLM API | The harness's `llm-api` adapter loads `SKILL.md` bodies as system prompts per role |
 
-**Dependency.** `mad-scientist` requires the [Superpowers](https://github.com/obra/superpowers) `brainstorming` skill. Install Superpowers in the same client (or copy its `skills/brainstorming` folder next to these skills). Without it, `mad-scientist` logs that it is missing and follows its written-out fallback flow.
+**Dependency.** `mad-scientist` requires the [Superpowers](https://github.com/obra/superpowers) `brainstorming` skill. The OpenBot zip already includes a vendored copy (see `vendor/superpowers-brainstorming/`, pinned in that folder's `SOURCE.md`). For every other install, run `npx skills add obra/superpowers --skill brainstorming`, or copy `vendor/superpowers-brainstorming/` next to these skills and name the folder `brainstorming`. Without it, `mad-scientist` logs that it is missing and follows its written-out fallback flow.
 
 ## Run modes
 
