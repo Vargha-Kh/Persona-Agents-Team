@@ -34,7 +34,7 @@ The harness is the core of the framework. Skills describe the rules; `team-run` 
 ### 5. Budgets and stop rules
 
 - Per role: attempts, tokens and wall-clock, set by the manager per task within config limits.
-- QA round cap per strategy (default 3) and genius strategy retry cap (default 2). A new strategy whose hypothesis matches an earlier one (normalised text hash) is rejected.
+- QA round cap per strategy (default 3) and scientist strategy retry cap (default 2). A new strategy whose hypothesis matches an earlier one (normalised text hash) is rejected.
 - No-progress detector: the harness hashes each step's error or output; 3 identical in a row stops the loop.
 - Exhausting a budget moves the task to `blocked` with reason `budget_exhausted:<kind>`.
 
@@ -42,7 +42,7 @@ The harness is the core of the framework. Skills describe the rules; `team-run` 
 
 - `.team/trace.jsonl`, append-only, one JSON object per event: transitions, tool calls, verdicts, retries, budget checks, decisions, flags.
 - Each line carries the previous line's hash (`prev`), so edits or deletions are detectable.
-- QA audits it for every verdict; the genius reads it for retrospectives.
+- QA audits it for every verdict; the scientist reads it for retrospectives.
 
 ### 7. Live status emitter
 
@@ -63,7 +63,7 @@ It is event-driven: emitted on transitions and on entering or leaving `waiting o
 |---|---|
 | harness | `status`, `history`, `contract_hash`, `budget_used`, `qa_rounds`, `strategy_retries`, `flags`, `checkpoint`, `provider_wait` |
 | anxious-manager | `title`, `owner`, `risk`, `budget`, `depends_on`, `plan`, `decisions` |
-| curious-genius | `framing`, `options`, `strategy`, `hypotheses` |
+| mad-scientist | `framing`, `options`, `strategy`, `hypotheses` |
 | drill-sergeant-executor | `evidence`, `blocked_reason`, `backlog_suggestions` |
 | paranoid-qa | `verdicts`, `defects` |
 | user | `signoff`, `unblock_decision` |

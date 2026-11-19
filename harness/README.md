@@ -42,12 +42,12 @@ The harness is the core of the Persona Agents Team: it turns the protocol's rule
 | `team-run block <task> --reason <text>` | executor | Honest BLOCKED; `running -> blocked` |
 | `team-run verify <task>` | QA | Prepare a clean workspace with the deliverable and hidden checks |
 | `team-run verdict <task> PASS\|FAIL\|BLOCKED-NEEDS-HUMAN --packet <file>` | QA | Record verdict and defects; transition |
-| `team-run strategy <task> --hypothesis <text>` | genius | Record a new strategy (rejected if it repeats an earlier hypothesis) |
+| `team-run strategy <task> --hypothesis <text>` | scientist | Record a new strategy (rejected if it repeats an earlier hypothesis) |
 | `team-run signoff <task>` | user | Sign off a high-risk PASS; `in_qa -> passed` |
 | `team-run unblock <task> --decision <text>` | user | `blocked -> queued` |
 | `team-run status [--task <id>]` | anyone | Print current state and last status lines |
 | `team-run trace verify` | QA | Check the trace hash chain |
-| `team-run lessons add\|update\|propose\|promote` | genius, manager, user | Lesson entries, promotion proposals, approved promotion |
+| `team-run lessons add\|update\|propose\|promote` | scientist, manager, user | Lesson entries, promotion proposals, approved promotion |
 | `team-run eval --condition single\|cast-no-voice\|full-cast` | user | Run the benchmark suite |
 
 Exit codes: `0` ok, `1` rule rejected the request (illegal transition, missing evidence), `2` integrity violation (run halted), `3` budget or stop rule tripped, `4` transport failure after retries.
@@ -61,7 +61,7 @@ adapter = "grok_bot"               # grok_bot | openbot | cursor | llm_api
 [qa]
 max_rounds_per_strategy = 3        # allowed: 2-3
 
-[genius]
+[scientist]
 max_strategy_retries = 2
 
 [budgets.default]                  # per task; the manager may set lower or, by decision, higher
@@ -106,7 +106,7 @@ Anti-cheat rules have no config keys. `.team/contracts/**` and `.team/qa-private
 
 | Model | Key fields |
 |---|---|
-| `Config` | voice, adapter, qa, genius, budgets, loops, transport, integrity |
+| `Config` | voice, adapter, qa, scientist, budgets, loops, transport, integrity |
 | `Task` | id, title, owner, risk, depends_on, status, contract_hash, framing, options, strategy, hypotheses, budget, budget_used, qa_rounds, strategy_retries, evidence, verdicts, defects, flags, checkpoint, provider_wait, signoff, decisions, history |
 | `State` | schema_version, run_id, voice, transport_retry_budget, tasks |
 | `Contract` | task_id, criteria (id, text), rubric, frozen_at, hash |

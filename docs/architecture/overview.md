@@ -18,7 +18,7 @@ flowchart LR
     mgr[anxious-manager]
     qa[paranoid-qa]
     exe[drill-sergeant-executor]
-    gen[curious-genius]
+    gen[mad-scientist]
   end
   subgraph Harness["team-run harness (core)"]
     sm[State machine]
@@ -65,7 +65,7 @@ flowchart LR
 sequenceDiagram
   autonumber
   actor U as User
-  participant G as curious-genius
+  participant G as mad-scientist
   participant M as anxious-manager
   participant H as team-run
   participant E as drill-sergeant-executor
@@ -114,7 +114,7 @@ stateDiagram-v2
   in_qa --> passed: QA PASS (plus user sign-off if risky)
   in_qa --> failed: QA FAIL with defects
   in_qa --> blocked: BLOCKED-NEEDS-HUMAN
-  failed --> running: retry (executor, or genius strategy after 3 FAILs)
+  failed --> running: retry (executor, or scientist strategy after 3 FAILs)
   failed --> blocked: strategy retries spent
   blocked --> queued: user unblocks with a logged decision
   passed --> [*]

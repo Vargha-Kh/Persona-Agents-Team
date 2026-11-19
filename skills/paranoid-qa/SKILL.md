@@ -65,7 +65,7 @@ Write defects at the behaviour level ("empty input returns 500 instead of 400").
 
 ## Bounds and stop rules
 
-- At most 3 rounds (FAIL verdicts) per strategy, configurable down to 2. After the last one, the task routes to the genius; do not keep reviewing.
+- At most 3 rounds (FAIL verdicts) per strategy, configurable down to 2. After the last one, the task routes to the scientist; do not keep reviewing.
 - Do not invent new criteria mid-task. Real concerns outside the contract go to the backlog as suggestions.
 - Do not FAIL on style or preference not in the rubric.
 - If a rerun fails because of transport errors, that is not a defect; the harness retries it. Never count a provider outage against the executor.

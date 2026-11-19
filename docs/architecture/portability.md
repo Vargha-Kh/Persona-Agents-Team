@@ -16,11 +16,13 @@ All five skills follow the [Agent Skills specification](https://agentskills.io/s
 | Any other skills-capable client | Its skills directory; nothing in the skills is client-specific |
 | Plain LLM API | The harness's `llm-api` adapter loads `SKILL.md` bodies as system prompts per role |
 
+**Dependency.** `mad-scientist` requires the [Superpowers](https://github.com/obra/superpowers) `brainstorming` skill. Install Superpowers in the same client (or copy its `skills/brainstorming` folder next to these skills). Without it, `mad-scientist` logs that it is missing and follows its written-out fallback flow.
+
 ## Run modes
 
 **Separate agents.** Each character is its own agent with `team-protocol` and its role skill loaded. The harness dispatches handoff packets between them. Only read-only research runs in parallel; one executor works on a deliverable at a time.
 
-**Phases of one agent.** A single agent loads `team-protocol` and switches role skills at each handoff: genius, then manager, then executor, then QA, then manager. It still writes each handoff packet and goes through `team-run` for every transition, so the contract is identical. QA's hidden checks still require a separate clean workspace; in this mode the harness runs them as a separate process the agent cannot read, and the agent sees only the verdict.
+**Phases of one agent.** A single agent loads `team-protocol` and switches role skills at each handoff: scientist, then manager, then executor, then QA, then manager. It still writes each handoff packet and goes through `team-run` for every transition, so the contract is identical. QA's hidden checks still require a separate clean workspace; in this mode the harness runs them as a separate process the agent cannot read, and the agent sees only the verdict.
 
 ## Adapters
 

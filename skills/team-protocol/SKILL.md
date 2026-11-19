@@ -1,6 +1,6 @@
 ---
 name: team-protocol
-description: Shared protocol for the Persona Agents Team (anxious-manager, paranoid-qa, drill-sergeant-executor, curious-genius). Defines task states and legal transitions, field ownership in .team/state.json, the handoff packet, the evidence report, the live status line, stop rules, transport vs strategy retries, and the hard anti-cheat rules. Load this first, before any character skill, whenever work is run by the team as separate agents or as phases of one agent, or when reading or writing anything under .team/.
+description: Shared protocol for the Persona Agents Team (anxious-manager, paranoid-qa, drill-sergeant-executor, mad-scientist). Defines task states and legal transitions, field ownership in .team/state.json, the handoff packet, the evidence report, the live status line, stop rules, transport vs strategy retries, and the hard anti-cheat rules. Load this first, before any character skill, whenever work is run by the team as separate agents or as phases of one agent, or when reading or writing anything under .team/.
 metadata:
   framework: persona-agents-team
   version: "0.1.0"
@@ -17,12 +17,12 @@ Every character loads this skill first. It is the contract that makes the four r
 | Manager | `anxious-manager` | Plan, assignment, budgets, risk gating, status reporting, promotion proposals |
 | QA | `paranoid-qa` | Verdicts, defects, hidden checks |
 | Executor | `drill-sergeant-executor` | The deliverable and its evidence report |
-| Genius | `curious-genius` | Framing, options, root cause, strategy, lessons |
+| Scientist | `mad-scientist` | Framing, options, root cause, strategy, lessons |
 
-Flow: **genius frames -> manager plans and assigns -> executor builds -> QA verifies -> manager reports.**
+Flow: **scientist frames -> manager plans and assigns -> executor builds -> QA verifies -> manager reports.**
 
 - FAIL returns the task to the executor with defects.
-- 3 FAILs on the current strategy route the task to the genius for root cause and a new strategy.
+- 3 FAILs on the current strategy route the task to the scientist for root cause and a new strategy.
 - Strategy retries spent (default 2), or no viable strategy: the task becomes `blocked` and goes to the user.
 
 There are exactly four roles. Do not create others.
@@ -41,7 +41,7 @@ There are exactly four roles. Do not create others.
 | in_qa | passed | QA | PASS, plus user sign-off if risk is high |
 | in_qa | failed | QA | FAIL with defects |
 | in_qa | blocked | QA | BLOCKED-NEEDS-HUMAN |
-| failed | running | manager | Retry: rounds left, or genius set a new strategy |
+| failed | running | manager | Retry: rounds left, or scientist set a new strategy |
 | failed | blocked | harness | Strategy retries spent |
 | blocked | queued | user | Logged unblock decision |
 
@@ -53,7 +53,7 @@ Write only the fields your role owns:
 
 - **harness:** status, history, contract_hash, budget_used, qa_rounds, strategy_retries, flags, checkpoint, provider_wait
 - **manager:** title, owner, risk, budget, depends_on, plan, decisions
-- **genius:** framing, options, strategy, hypotheses
+- **scientist:** framing, options, strategy, hypotheses
 - **executor:** evidence, blocked_reason, backlog_suggestions
 - **QA:** verdicts, defects
 - **user:** signoff, unblock_decision
@@ -95,7 +95,7 @@ The manager (or harness) posts one line on every state change and when a task st
 ## Retries: two kinds, never mixed
 
 - **Transport retries** (network drop, timeout, connection reset, 408, 429, 5xx): handled silently by the harness with exponential backoff and full jitter (base 1 s, cap 60 s), honouring `Retry-After`, at most 5 attempts per call. They do not count against the task's budget. Never transport-retry 4xx, auth, schema or validation errors, or test failures.
-- **Strategy retries** (the work was wrong): owned by the genius, counted, and each must state a hypothesis different from every earlier one.
+- **Strategy retries** (the work was wrong): owned by the scientist, counted, and each must state a hypothesis different from every earlier one.
 
 ## Stop rules (every loop)
 
@@ -125,7 +125,7 @@ Anything irreversible or externally visible (deploy, delete, send, publish, pay,
 ## Memory
 
 - Read the lessons in `.team/lessons.md` tagged with your role before starting.
-- Only the genius writes lessons, as dated entries with helpful/harmful counters, appended or updated in small deltas, never rewritten wholesale.
+- Only the scientist writes lessons, as dated entries with helpful/harmful counters, appended or updated in small deltas, never rewritten wholesale.
 - Global playbooks (`skills/<role>/references/playbook.md`) change only after the user approves a promotion.
 
 ## Voice

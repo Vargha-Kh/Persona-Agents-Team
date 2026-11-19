@@ -26,7 +26,7 @@ Findings that shaped the design, with sources. Each finding lists the design dec
 - **Role-based SOPs** for software teams: [MetaGPT, arXiv:2308.00352](https://arxiv.org/abs/2308.00352), [ChatDev, arXiv:2307.07924](https://arxiv.org/abs/2307.07924).
 - **Voting beats debate for decisions:** most of multi-agent debate's gain comes from majority voting, not from the debate rounds. ([Debate or Vote, arXiv:2508.17536](https://arxiv.org/abs/2508.17536))
 
-**Decision:** fixed protocol and handoff packet; independent, centralised QA; single-threaded executor with full context; only read-only research in parallel; manager effort scaling; genius scores or votes on options instead of debating.
+**Decision:** fixed protocol and handoff packet; independent, centralised QA; single-threaded executor with full context; only read-only research in parallel; manager effort scaling; scientist scores or votes on options instead of debating.
 
 ## Iteration and self-correction
 

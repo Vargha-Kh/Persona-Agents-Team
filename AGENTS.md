@@ -12,7 +12,7 @@ The design, docs and skills for the Persona Agents Team framework: four characte
 
 ## Rules
 
-1. **Exactly four characters.** Do not add roles. New duties are folded into an existing role (curation lives with the genius, gating with the manager).
+1. **Exactly four characters.** Do not add roles. New duties are folded into an existing role (curation lives with the scientist, gating with the manager).
 2. **Anti-cheat rules are not optional.** Never weaken, remove or make toggleable any rule in [docs/architecture/anti-cheat.md](docs/architecture/anti-cheat.md). They also apply to you: never edit, delete, skip or stub tests, graders, fixtures or eval configs to make something pass.
 3. **Personality is a wrapper.** Behaviour lives in rules and checklists. Voice sections must stay toggleable and must never contain anxiety-inducing or threatening wording; write traits as calibrated policies.
 4. **Skills follow the [Agent Skills spec](https://agentskills.io/specification):** `name` equals the folder name, lowercase letters, digits and single hyphens, at most 64 characters; `description` at most 1024 characters and says what and when; `SKILL.md` body under 500 lines; detail goes in `references/`.

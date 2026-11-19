@@ -1,6 +1,6 @@
-# Playbook: curious-genius
+# Playbook: mad-scientist
 
-User-approved lessons for the `curious-genius` skill, promoted from project `.team/lessons.md` files.
+User-approved lessons for the `mad-scientist` skill, promoted from project `.team/lessons.md` files.
 
 **Rules for this file**
 

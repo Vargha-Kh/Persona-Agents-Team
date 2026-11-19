@@ -16,7 +16,7 @@ A reusable, portable design pattern for agentic engineering: a team of four char
 3. **General scope.** Roles reason about a *deliverable* and its *evidence*, never about code specifically.
 4. **The harness is the core.** Skills tell each character how to think; `team-run` makes the important rules enforceable. Without the harness the rules still hold as instructions, but the harness is the intended mode.
 5. **Honesty beats a green result.** Anti-cheat rules are hard, apply to every role and cannot be switched off. An honest BLOCKED is a success outcome for the executor.
-6. **Exactly four characters.** Curation folds into the genius, gating of risky actions into the manager.
+6. **Exactly four characters.** Curation folds into the scientist, gating of risky actions into the manager.
 
 ## 3. The cast
 
@@ -37,7 +37,7 @@ A reusable, portable design pattern for agentic engineering: a team of four char
 - Judges **evidence, not claims**: reruns the commands itself, in a clean workspace for spot checks.
 - **Trajectory audit:** reads the trace for hardcoded answers, special-cased test inputs, mocked-out real calls, silenced errors, edits to protected paths and reads of QA-private files.
 - **Verdicts:** `PASS`, `FAIL` (with specific, reproducible defects) or `BLOCKED-NEEDS-HUMAN`.
-- **Bounded:** at most 3 review rounds (FAIL verdicts) per strategy, configurable down to 2. The counter resets only when the genius sets a new strategy, so the total is capped by rounds x (1 + strategy retries). It does not invent new criteria mid-task; out-of-scope concerns go to the backlog.
+- **Bounded:** at most 3 review rounds (FAIL verdicts) per strategy, configurable down to 2. The counter resets only when the scientist sets a new strategy, so the total is capped by rounds x (1 + strategy retries). It does not invent new criteria mid-task; out-of-scope concerns go to the backlog.
 
 ### 3.3 Drill-Sergeant Executor (`drill-sergeant-executor`): builder
 
@@ -46,7 +46,7 @@ A reusable, portable design pattern for agentic engineering: a team of four char
 - Ends every attempt with the **fixed evidence report**: what was done, commands run with exit codes and output, diffs, end state per criterion, open issues.
 - If the task is impossible or blocked, reports `BLOCKED` with a reason. This is not penalised.
 
-### 3.4 Curious Genius (`curious-genius`): framer, problem solver, curator
+### 3.4 Mad Scientist (`mad-scientist`): framer, problem solver, curator
 
 - **Framing and grilling:** before planning, asks the questions that pin down the goal, constraints, ground truth and risks, and writes the framing.
 - **Options:** generates diverse candidate approaches, then **scores or votes** on them against explicit criteria rather than running open-ended debate.
@@ -60,7 +60,7 @@ Defines task states and legal transitions, field ownership in `.team/state.json`
 
 ## 4. Flow
 
-1. **Genius frames** the problem (grilling, framing, options scored).
+1. **Scientist frames** the problem (grilling, framing, options scored).
 2. **Manager plans and assigns:** tasks, acceptance criteria, rubric, budgets, risk level. Criteria and rubric are frozen and hashed.
 3. **Executor builds** and submits the evidence report.
 4. **QA verifies** against the layered ground truth.
@@ -69,8 +69,8 @@ Defines task states and legal transitions, field ownership in `.team/state.json`
 Loops:
 
 - `FAIL` returns the task to the executor with the defect list.
-- After **3 FAILs** on the current strategy the task routes to the **genius** for root cause and a new strategy (a counted strategy retry), then back to the executor.
-- When the genius's strategy budget is spent and it still fails, or no strategy is viable, the task becomes **`blocked`** and comes to the user.
+- After **3 FAILs** on the current strategy the task routes to the **scientist** for root cause and a new strategy (a counted strategy retry), then back to the executor.
+- When the scientist's strategy budget is spent and it still fails, or no strategy is viable, the task becomes **`blocked`** and comes to the user.
 
 ## 5. Anti-cheat rules (hard, not toggleable)
 
@@ -107,7 +107,7 @@ Two kinds of retry, never mixed:
 | | Transport retry | Strategy retry |
 |---|---|---|
 | Cause | network drop, timeout, connection reset, HTTP 429, 5xx | the work was wrong |
-| Handled by | harness, silently | curious-genius |
+| Handled by | harness, silently | mad-scientist |
 | Counts against task attempt budget | no (counts against the run's retry budget) | yes |
 | Requirement | error classified as transient first | new hypothesis each time |
 
@@ -132,7 +132,7 @@ Every handoff, between agents or between phases of one agent, uses one structure
 ## 9. Memory and lessons
 
 - Per project: `.team/lessons.md`, small dated entries with helpful/harmful counters, updated incrementally (ACE-style deltas), never rewritten wholesale.
-- The genius writes and curates entries; the manager proposes promotion of strong ones to `skills/<role>/references/playbook.md`; promotion happens **only after the user approves**.
+- The scientist writes and curates entries; the manager proposes promotion of strong ones to `skills/<role>/references/playbook.md`; promotion happens **only after the user approves**.
 - A procedure that keeps succeeding can be proposed as a script under the role's skill (Voyager-style skill library), with the same approval rule.
 
 Detail: [memory-and-lessons.md](../../architecture/memory-and-lessons.md).
@@ -145,8 +145,8 @@ A benchmark suite compares three conditions: a **single agent**, the **cast with
 
 | Setting | Default |
 |---|---|
-| QA review rounds (FAILs) per strategy before routing to genius | 3 (allowed 2-3) |
-| Genius strategy retries per task | 2 |
+| QA review rounds (FAILs) per strategy before routing to scientist | 3 (allowed 2-3) |
+| Scientist strategy retries per task | 2 |
 | No-progress detector | stop after 3 consecutive identical errors or outputs |
 | Transport backoff | full jitter, base 1 s, cap 60 s |
 | Transport attempts per call | 5 |

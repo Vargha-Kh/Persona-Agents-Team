@@ -7,7 +7,7 @@ Two kinds of retry exist, and they must never be mixed up: **transport retries**
 | | Transport retry | Strategy retry |
 |---|---|---|
 | Trigger | Network drop, DNS failure, timeout, connection reset, HTTP 408, 429, 5xx, mid-stream disconnect | 3 QA FAILs on the current strategy |
-| Owner | Harness retry layer | curious-genius |
+| Owner | Harness retry layer | mad-scientist |
 | Visible to roles | No (only through `waiting on provider` and the trace) | Yes |
 | Counts against | The run's transport retry budget | The task's strategy retry budget |
 | Rule | Same request, same idempotency key | Must state a new hypothesis, different from every previous one |
@@ -71,7 +71,7 @@ A configured ordered list of models or endpoints. The harness moves to the next 
 
 ## Loop guards on every loop
 
-Every loop in the system, including transport loops, the QA/executor loop, the genius strategy loop and agent tool loops, has all three:
+Every loop in the system, including transport loops, the QA/executor loop, the scientist strategy loop and agent tool loops, has all three:
 
 1. **Iteration cap** (default 50 for agent tool loops; the specific caps above for retries and rounds).
 2. **No-progress detector:** stop after 3 consecutive identical errors or outputs (compared by hash).

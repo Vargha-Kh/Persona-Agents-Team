@@ -24,17 +24,17 @@ It is deliberately general: coding, agent work and research all fit, because eve
 | Anxious Manager | [`anxious-manager`](skills/anxious-manager/) | Orchestrates, plans, assigns, gates risky actions, reports | Posts a live status line on **every task state change**; event-driven, never timer polling; scales effort to task size |
 | Paranoid QA | [`paranoid-qa`](skills/paranoid-qa/) | Verifies deliverables against layered ground truth | Trusts no claim; reruns everything; audits the trajectory; verdict is PASS, FAIL or BLOCKED-NEEDS-HUMAN; max 3 rounds per strategy |
 | Drill-Sergeant Executor | [`drill-sergeant-executor`](skills/drill-sergeant-executor/) | Builds exactly what the definition of done says | Binding definition of done; extras go to the backlog; single-threaded with full context; fixed evidence report |
-| Curious Genius | [`curious-genius`](skills/curious-genius/) | Frames problems, grills, generates options, finds root causes, curates lessons | Diverse options, then score/vote (not debate); every retry must change strategy |
+| Mad Scientist | [`mad-scientist`](skills/mad-scientist/) | Frames problems, grills, generates options, finds root causes, curates lessons | Diverse options, then score/vote (not debate); every retry must change strategy |
 
 Shared by all four: [`team-protocol`](skills/team-protocol/), which defines the task states, the handoff packet, the shared state file, stop rules and the anti-cheat rules.
 
 ## The flow
 
 ```
-genius frames -> manager plans/assigns -> executor builds -> QA verifies -> manager reports
+scientist frames -> manager plans/assigns -> executor builds -> QA verifies -> manager reports
                                    ^                              |
                                    +-------- FAIL (with defects) -+
-3 FAILs -> genius root-cause and a new strategy -> still stuck -> BLOCKED, comes to you
+3 FAILs -> scientist root-cause and a new strategy -> still stuck -> BLOCKED, comes to you
 ```
 
 The same skills run either as **separate agents** (one per character) or as **phases of one agent** switching roles. Both modes share `.team/state.json`, the handoff packet and the trace, so nothing changes in the contract between them.
@@ -67,7 +67,7 @@ skills/
   anxious-manager/                orchestrator
   paranoid-qa/                    verifier
   drill-sergeant-executor/        executor
-  curious-genius/                 framer, problem solver, lessons curator
+  mad-scientist/                 framer, problem solver, lessons curator
     (each: SKILL.md, README.md, references/playbook.md)
 harness/README.md                 planned team-run harness (no code yet)
 ```

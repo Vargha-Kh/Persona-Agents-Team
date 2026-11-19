@@ -4,9 +4,9 @@ The team learns at two levels: **per-project lessons** that accumulate automatic
 
 ## Per-project: `.team/lessons.md`
 
-- Written by the **curious-genius** in its retrospective after every task (passed, failed or blocked).
+- Written by the **mad-scientist** in its retrospective after every task (passed, failed or blocked).
 - Small, dated, self-contained entries. Each entry has helpful and harmful counters.
-- **Incremental, ACE-style:** the genius appends new entries and updates counters or merges duplicates as small deltas. The file is **never rewritten wholesale**, which avoids the "context collapse" that full rewrites cause (see [research.md](research.md#memory-and-self-improvement)).
+- **Incremental, ACE-style:** the scientist appends new entries and updates counters or merges duplicates as small deltas. The file is **never rewritten wholesale**, which avoids the "context collapse" that full rewrites cause (see [research.md](research.md#memory-and-self-improvement)).
 - Roles load the relevant entries (by role tag) at the start of a task. When an entry helps, its `helpful` counter goes up; when following it caused a defect, `harmful` goes up.
 
 ### Entry format
@@ -32,7 +32,7 @@ Nothing reaches a global playbook without the user's approval.
 
 ## Procedures as scripts (Voyager-style)
 
-When the same multi-step procedure keeps succeeding (for example a QA clean-environment rerun recipe), the genius may propose turning it into a script under `skills/<role>/scripts/`, referenced from the role's `SKILL.md`. Proposal and approval work exactly like playbook promotions. Scripts are then part of the reusable skill library rather than prose the model must re-derive.
+When the same multi-step procedure keeps succeeding (for example a QA clean-environment rerun recipe), the scientist may propose turning it into a script under `skills/<role>/scripts/`, referenced from the role's `SKILL.md`. Proposal and approval work exactly like playbook promotions. Scripts are then part of the reusable skill library rather than prose the model must re-derive.
 
 ## What is not memory
 
